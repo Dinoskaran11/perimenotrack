@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 
-export interface LogSymptomDto {
+export class LogSymptomDto {
   mood: number;
   energy: number;
   sleep: number;

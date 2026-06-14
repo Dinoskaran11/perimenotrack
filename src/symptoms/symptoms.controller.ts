@@ -1,14 +1,14 @@
 import { Controller, Post, Get, Body, Query, UseGuards, Request } from '@nestjs/common';
-import * as symptomsService from './symptoms.service';
+import { SymptomsService, LogSymptomDto } from './symptoms.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @Controller('symptoms')
 @UseGuards(JwtAuthGuard)
 export class SymptomsController {
-  constructor(private symptoms: symptomsService.SymptomsService) {}
+  constructor(private symptoms: SymptomsService) {}
 
   @Post()
-  log(@Request() req, @Body() dto: symptomsService.LogSymptomDto) {
+  log(@Request() req, @Body() dto: LogSymptomDto) {
     return this.symptoms.log(req.user.userId, dto);
   }
 
