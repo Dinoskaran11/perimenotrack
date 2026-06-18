@@ -7,6 +7,7 @@ import { SymptomsController } from './symptoms.controller';
 @Module({
   imports: [PrismaModule, AuthModule],
   providers: [SymptomsService],
-  controllers: [SymptomsController]
+  controllers: [SymptomsController],
+  exports: [SymptomsService],
 })
 export class SymptomsModule {}
