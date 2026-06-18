@@ -1,7 +1,6 @@
 import { Controller, Post, Body, Res, UseGuards, Request } from '@nestjs/common';
-import type { Response } from 'express';
 import { AiService } from './ai.service';
-import type { ChatDto } from './dto/chat.dto';
+import { ChatDto } from './dto/chat.dto';
 import { SymptomsService } from '../symptoms/symptoms.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
@@ -26,9 +25,9 @@ export class AiController {
 
   @Post('chat')
   async chat(
-    @Request() req,
+    @Request() req: any,
     @Body() dto: ChatDto,
-    @Res() res: Response,
+    @Res() res: any,
   ) {
     res.setHeader('Content-Type', 'text/event-stream');
     res.setHeader('Cache-Control', 'no-cache');
