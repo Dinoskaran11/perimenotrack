@@ -44,6 +44,16 @@ $ npm run start:dev
 $ npm run start:prod
 ```
 
+### Run with Docker
+
+```bash
+# Start full stack (backend + PostgreSQL database) with Docker Compose
+$ docker compose up --build -d
+
+# Build multi-stage backend container image only
+$ docker build -t perimenotrack-backend .
+```
+
 ## Run tests
 
 ```bash
