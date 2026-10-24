@@ -287,7 +287,7 @@ while true; do curl -s http://api.perimenotrack.local/non-existent-endpoint > /d
 In Grafana or Prometheus Alertmanager (`http://localhost:9090/alerts`), verify `HighErrorRate` transitions from `Pending` to `Firing`.
 
 #### 6. Dashboard Preview
-Place your captured screenshot at `docs/images/grafana-dashboard.png`:
+
 
 ![Grafana Monitoring Dashboard](docs/images/grafana-dashboard.png)
 
