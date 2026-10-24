@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ include "perimenotrack.fullname" . }}-alerts
+  namespace: perimenotrack
+  labels:
+    {{- include "perimenotrack.labels" . | nindent 4 }}
+    release: kube-prom-stack
+spec:
+  groups:
+    - name: perimenotrack.rules
+      rules:
+        - alert: HighErrorRate
+          expr: (sum(rate(http_requests_total{status_code=~"5.."}[5m])) / sum(rate(http_requests_total[5m]))) * 100 > 5
+          for: 1m
+          labels:
+            severity: critical
+            app: perimenotrack-backend
+          annotations:
+            summary: "High API Error Rate Detected (>5%)"
+            description: "API 5xx error rate exceeded 5% threshold on perimenotrack-backend."

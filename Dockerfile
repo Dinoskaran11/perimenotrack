@@ -9,10 +9,10 @@ WORKDIR /app
 COPY package*.json ./
 COPY prisma ./prisma/
 
-# Install dev and production dependencies
-RUN npm ci
+# Install dev and production dependencies without blocking on postinstall scripts
+RUN npm ci --ignore-scripts
 
-# Generate Prisma Client for build
+# Generate Prisma Client (downloads engine with retry logic)
 RUN npx prisma generate
 
 # ==========================================
@@ -41,7 +41,7 @@ COPY package*.json ./
 COPY prisma ./prisma/
 
 # Install only production dependencies
-RUN npm ci --only=production
+RUN npm ci --only=production --ignore-scripts
 
 # Re-generate Prisma Client binaries for production runtime
 RUN npx prisma generate

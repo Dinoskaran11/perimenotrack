@@ -6,10 +6,18 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { SymptomsModule } from './symptoms/symptoms.module';
 import { AiModule } from './ai/ai.module';
+import { MetricsModule } from './metrics/metrics.module';
 
 @Module({
-  imports: [PrismaModule, AuthModule, UsersModule, SymptomsModule, AiModule],
+  imports: [
+    PrismaModule,
+    AuthModule,
+    UsersModule,
+    SymptomsModule,
+    AiModule,
+    MetricsModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule { }

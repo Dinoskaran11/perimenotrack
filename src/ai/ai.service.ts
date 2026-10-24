@@ -11,11 +11,12 @@ export class AiService {
     
   });
 
-  private supabase = createClient(
-    process.env.SUPABASE_URL!,
-    process.env.SUPABASE_ANON_KEY!,
-    { realtime: { transport: ws } }
-  );
+  private supabase =
+    process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY
+      ? createClient(process.env.SUPABASE_URL, process.env.SUPABASE_ANON_KEY, {
+          realtime: { transport: ws },
+        })
+      : null;
 
   async weeklyInsight(symptoms: any[]) {
     if (!symptoms.length) {
@@ -96,6 +97,9 @@ ${summary}
     question: string,
     count = 5,
   ) {
+    if (!this.supabase) {
+      return [];
+    }
     try {
       const embedding = await this.embed(question);
 

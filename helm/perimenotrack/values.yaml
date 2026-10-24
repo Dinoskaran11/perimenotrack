@@ -1,0 +1,62 @@
+replicaCount: 2
+
+image:
+  repository: perimenotrack-backend
+  tag: "1.0.1"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 3000
+
+ingress:
+  enabled: true
+  className: nginx
+  host: api.perimenotrack.local
+  path: /
+
+# Resource requests/limits are MANDATORY for HPA to calculate CPU percentage
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+# Autoscaling (HPA)
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+# Probes
+probes:
+  liveness:
+    path: /
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 2
+    failureThreshold: 3
+  readiness:
+    path: /
+    initialDelaySeconds: 10
+    periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 2
+
+# Non-sensitive ConfigMap data
+config:
+  PORT: "3000"
+  NODE_ENV: "production"
+  RUN_PRISMA_DB_PUSH: "false"
+  SUPABASE_URL: "https://placeholder.supabase.co"
+  SUPABASE_ANON_KEY: "placeholder-anon-key"
+
+# Sensitive Secret data
+secrets:
+  DATABASE_URL: "postgresql://postgres:postgrespassword@postgres:5432/perimenotrack?schema=public"
+  JWT_SECRET: "super-secure-production-jwt-key"
+  GEMINI_API_KEY: ""
